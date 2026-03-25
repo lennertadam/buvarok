@@ -1,0 +1,35 @@
+<div class="container">
+
+    <h1>BÚVÁROK</h1>
+
+    <label for="nameFilter">Szűrés Név Alapján: </label>
+    <input type="text" id="nameFilter" [formControl]="nameFilter" class="form-control">
+
+</div>
+
+<div class="container">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Név</th>
+                <th>Kor</th>
+                <th>Nem</th>
+                <th>Magasság</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (diver of diverList | diverfilter: nameFilter.value; track diver.id) {
+                <tr>
+                    <td>{{diver.id}}</td>
+                    <td>{{diver.name}}</td>
+                    <td>{{diver.age}}</td>
+                    <td>{{diver.gender}}</td>
+                    <td>{{diver.height}}</td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>
